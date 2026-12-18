@@ -147,7 +147,8 @@ Verify your download against the SHA-256 in the release notes before running.
   — the free FiveM server resource (honeypot events, anti-cheat
   resource-stop alerts, session logs) that covers the server side Blink
   can't see; Blink recommends it in the console banner, dashboard, and
-  Staff Guide
+  Staff Guide. The companion is a work in progress — its results and
+  functionality are not guaranteed
 - **Designed terminal** — ANSI purple server banner with live mirrored scan log
 
 ## Simplicity

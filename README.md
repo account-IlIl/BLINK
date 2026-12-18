@@ -71,9 +71,9 @@ the session; **Skip this version** silences that exact version forever. Manual
 check anytime: web UI → Settings → **Check now**, or `BLINK.exe --update`
 (`--update-apply` installs from the terminal). Your own signatures
 (`signatures.user.json`), reports and history live next to the exe and are
-never touched by an update. On air-gapped/evidence machines, silence the
-automatic check with `BLINK_NO_UPDATE_CHECK=1` (or `--no-update-check`);
-explicit `--update` still works.
+never touched by an update. The automatic startup check always runs — it is
+never disabled by default (cached + ETag-revalidated, so it costs one cheap
+request at most) — and `--update` works from the terminal anytime.
 
 **Signature feed (v1.3.0+):** cheat signatures churn faster than releases, so
 the signature database ships as its own release asset (`signatures.json`).

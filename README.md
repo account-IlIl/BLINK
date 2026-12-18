@@ -47,8 +47,13 @@ _Demo machine shown._
    — one portable file, no install, no Python needed (Windows 10/11, 64-bit).
 2. Double-click `BLINK.exe`. The purple terminal banner appears and the web UI
    opens in your browser at `http://127.0.0.1:8765/`.
-   Run it from an **elevated** terminal (right-click → Run as administrator) for
-   full coverage — without elevation BLINK still runs and lists every coverage gap.
+   On first launch BLINK prompts you to run as **administrator** (in every
+   interface) and explains why: handle enumeration, thread/module reads,
+   Prefetch/BAM/Amcache history, Event Log driver records and Defender checks
+   need elevation — without it those checks report as skipped, never silently
+   passed. Saying yes relaunches Blink elevated in one click. You can also
+   right-click → Run as administrator yourself; `BLINK_NO_ADMIN_PROMPT=1`
+   silences the prompt where that is unwanted.
 3. With FiveM running (joined to a server), press **Start Scan**.
 4. Read the verdict, expand findings for evidence, and **Export** a JSON/HTML
    report for the appeal file. Reports and history are saved next to the exe

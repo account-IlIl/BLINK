@@ -139,6 +139,10 @@ Verify your download against the SHA-256 in the release notes before running.
   is printed as skipped — never a silent pass
 - **Hardened local server** — loopback-only, per-boot token on every mutating
   action, Tailwind vendored locally so the UI works fully offline
+- **Built-in Staff Guide (v1.3.1)** — an in-app page for FiveM staff: how to
+  walk a suspected player through downloading, verifying, and running Blink,
+  the screenshare workflow and verdict reading, soft-signal cautions, and a
+  one-click copy-paste message to send the player
 - **Designed terminal** — ANSI purple server banner with live mirrored scan log
 
 ## Simplicity

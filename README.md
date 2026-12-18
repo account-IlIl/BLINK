@@ -143,6 +143,11 @@ Verify your download against the SHA-256 in the release notes before running.
   walk a suspected player through downloading, verifying, and running Blink,
   the screenshare workflow and verdict reading, soft-signal cautions, and a
   one-click copy-paste message to send the player
+- **Pairs with [BLINK-Companion](https://github.com/account-IlIl/BLINK-Companion)**
+  — the free FiveM server resource (honeypot events, anti-cheat
+  resource-stop alerts, session logs) that covers the server side Blink
+  can't see; Blink recommends it in the console banner, dashboard, and
+  Staff Guide
 - **Designed terminal** — ANSI purple server banner with live mirrored scan log
 
 ## Simplicity

@@ -56,6 +56,19 @@ _Demo machine shown._
    to `%LOCALAPPDATA%\Blink\`.
 5. Stop everything with the red **Stop server** button in the UI (or Ctrl+C in the terminal).
 
+## Updating
+
+BLINK checks GitHub Releases for a newer version on startup (cached, ETag-revalidated —
+never slows launch) and the desktop GUI checks shortly after opening. When one is
+available: a purple banner (web UI) or dialog (desktop) offers **Update now** —
+the new exe downloads with progress, is verified against the release
+`SHA256SUMS.txt`, then BLINK restarts itself to finish. **Later** dismisses it for
+the session; **Skip this version** silences that exact version forever. Manual
+check anytime: web UI → Settings → **Check now**, or `BLINK.exe --update`
+(`--update-apply` installs from the terminal). Your own signatures
+(`signatures.user.json`), reports and history live next to the exe and are
+never touched by an update.
+
 CLI also works from the same exe: `BLINK.exe --quick --json report.json`,
 `BLINK.exe --gui` (desktop window), `BLINK.exe --pid <pid>`, `BLINK.exe --help`.
 Exit codes: `0` clean/suspicious · `1` likely cheat · `2` confirmed IOC.

@@ -71,11 +71,26 @@ the session; **Skip this version** silences that exact version forever. Manual
 check anytime: web UI → Settings → **Check now**, or `BLINK.exe --update`
 (`--update-apply` installs from the terminal). Your own signatures
 (`signatures.user.json`), reports and history live next to the exe and are
-never touched by an update.
+never touched by an update. On air-gapped/evidence machines, silence the
+automatic check with `BLINK_NO_UPDATE_CHECK=1` (or `--no-update-check`);
+explicit `--update` still works.
+
+**Signature feed (v1.3.0+):** cheat signatures churn faster than releases, so
+the signature database ships as its own release asset (`signatures.json`).
+Press **Update signatures** on the Signatures page (or run
+`BLINK.exe --update-signatures`): the new DB downloads, is verified against
+`SHA256SUMS.txt`, validated, and saved beside the exe as
+`signatures.feed.json` — it then replaces the embedded baseline (a stale feed
+never downgrades a newer exe, and your own `signatures.user.json` always
+merges on top). Launching Blink when it is already running simply opens the
+running instance instead of erroring.
 
 CLI also works from the same exe: `BLINK.exe --quick --json report.json`,
-`BLINK.exe --pid <pid>`, `BLINK.exe --help`. (The desktop GUI was removed in
-v1.2.0 — console + web UI only, by design.)
+`BLINK.exe --pid <pid>`, `BLINK.exe --update-signatures`, `BLINK.exe --help`.
+(The desktop GUI was removed in v1.2.0 — console + web UI only, by design.)
+Tick **Redact usernames** (or pass `--redact`) to mask `C:\Users\<name>` in
+exports, and use **Copy summary** for a one-click Discord-ready verdict line
+for your staff channel.
 Exit codes: `0` clean/suspicious · `1` likely cheat · `2` confirmed IOC.
 
 Verify your download against the SHA-256 in the release notes before running.
@@ -95,6 +110,14 @@ Verify your download against the SHA-256 in the release notes before running.
 - **External-cheat hunting** — foreign VM_READ/VM_WRITE handles to FiveM, fullscreen
   click-through overlays, `WDA_EXCLUDEFROMCAPTURE` streamproof windows, spoofed
   window classes, Steam overlay Present-hook pattern
+- **Authenticode verification (v1.3.0)** — loaded modules and off-system kernel
+  drivers are batch-checked against their publisher signatures: validly signed
+  unaccounted modules drop out, hash-mismatched files escalate, signed
+  graphics mods downgrade (a valid signature never clears a user-path driver —
+  signed BYOVD drivers exist)
+- **Parent-chain + FiveM artefacts (v1.3.0)** — flags FiveM trees spawned by
+  loaders/staging folders instead of Explorer/Steam/the launcher, clusters of
+  fresh crash dumps, and `CitizenFX.ini` executable/IVPath tampering
 - **Masquerade detection** — browser/system-named loaders (firefox.exe, chrome.exe,
   svhost.exe, notepad.exe, spotify.exe) running from user-writable paths, deduped per path
 - **Forensic leftovers** — RedEngine `settings.cock/.cook`, `imgui.ini` in the game

@@ -101,8 +101,11 @@ Verify your download against the SHA-256 in the release notes before running.
   dev-board HID, Interception filters). When FiveM is **closed**, a deep
   offline PC-check takes over: widened disk sweep, Recycle Bin deleted-file
   metadata, UserAssist/MuiCache/Recent execution history, autoruns, scheduled
-  tasks, installed programs, hosts-file entries, loaded-driver paths — plus
-  GTA Online and multi-game cheat brands. Cheating is cheating, whatever the game
+  tasks, installed programs, hosts-file entries, loaded-driver paths, Timeline/
+  CompatStore/JumpList history, persistence-tamper registry checks (IFEO,
+  AppInit, Winlogon, LSA), COM-hijack candidates, and history-gap detection
+  (sources that were wiped while others survive) — plus GTA Online and
+  multi-game cheat brands. Cheating is cheating, whatever the game
 - **Corroboration scoring** — transparent weights (critical 15 · high 7 · medium 3 ·
   low 1); `CONFIRMED_IOC` needs a critical artefact or 30+ points. A skipped check
   is printed as skipped — never a silent pass

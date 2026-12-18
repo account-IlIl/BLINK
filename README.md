@@ -64,8 +64,7 @@ _Demo machine shown._
 ## Updating
 
 BLINK checks GitHub Releases for a newer version on startup (cached, ETag-revalidated —
-never slows launch) and the desktop GUI checks shortly after opening. When one is
-available: a purple banner (web UI) or dialog (desktop) offers **Update now** —
+never slows launch). When one is available, a purple banner in the web UI offers **Update now** —
 the new exe downloads with progress, is verified against the release
 `SHA256SUMS.txt`, then BLINK restarts itself to finish. **Later** dismisses it for
 the session; **Skip this version** silences that exact version forever. Manual
@@ -75,7 +74,8 @@ check anytime: web UI → Settings → **Check now**, or `BLINK.exe --update`
 never touched by an update.
 
 CLI also works from the same exe: `BLINK.exe --quick --json report.json`,
-`BLINK.exe --gui` (desktop window), `BLINK.exe --pid <pid>`, `BLINK.exe --help`.
+`BLINK.exe --pid <pid>`, `BLINK.exe --help`. (The desktop GUI was removed in
+v1.2.0 — console + web UI only, by design.)
 Exit codes: `0` clean/suspicious · `1` likely cheat · `2` confirmed IOC.
 
 Verify your download against the SHA-256 in the release notes before running.

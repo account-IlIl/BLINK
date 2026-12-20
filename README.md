@@ -143,7 +143,7 @@ Verify your download against the SHA-256 in the release notes before running.
   walk a suspected player through downloading, verifying, and running Blink,
   the screenshare workflow and verdict reading, soft-signal cautions, and a
   one-click copy-paste message to send the player
-- **YARA rules (v1.4.0)** — import your own YARA rules (like detect.ac's)
+- **YARA rules (v1.4.0)** — import your own YARA rules
   on the Signatures page; they run over suspicious files and unbacked
   memory during scans. `--yara-test <file>` simulates a sample first
 - **Companion correlation (v1.4.0)** — paste a companion

@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="220" alt="BLINK by ox0n" src="logo.svg">
+  <img width="220" alt="BLINK by ox0n" src="logo.png">
 </p>
 
 # BLINK — FiveM cheat & injection detector

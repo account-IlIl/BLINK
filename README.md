@@ -143,6 +143,12 @@ Verify your download against the SHA-256 in the release notes before running.
   walk a suspected player through downloading, verifying, and running Blink,
   the screenshare workflow and verdict reading, soft-signal cautions, and a
   one-click copy-paste message to send the player
+- **YARA rules (v1.4.0)** — import your own YARA rules (like detect.ac's)
+  on the Signatures page; they run over suspicious files and unbacked
+  memory during scans. `--yara-test <file>` simulates a sample first
+- **Companion correlation (v1.4.0)** — paste a companion
+  `incidents-*.jsonl` into Settings and Blink marks incidents that fall
+  inside the scan window, adding them to the copied summary
 - **Pairs with [BLINK-Companion](https://github.com/account-IlIl/BLINK-Companion)**
   — the free FiveM server resource (honeypot events, anti-cheat
   resource-stop alerts, session logs) that covers the server side Blink

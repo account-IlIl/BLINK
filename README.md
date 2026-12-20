@@ -57,9 +57,10 @@ _Demo machine shown._
 3. With FiveM running (joined to a server), press **Start Scan**.
 4. Read the verdict, expand findings for evidence, and **Export** a JSON/HTML
    report for the appeal file. Everything BLINK writes (your signatures, feed
-   DB, YARA rules, reports, history, crash/update logs) lives in
-   `Documents\Blink-Data\` — the exe folder itself stays clean. (Exports you
-   save via the CLI `--json/--html` paths go exactly where you say.)
+   DB, YARA rules, reports, history, crash/update logs) lives in a
+   `Blink-Data\` folder right next to `BLINK.exe` — wherever you dropped it
+   (Desktop, Downloads…), that one folder holds all of Blink's files.
+   (Exports you save via the CLI `--json/--html` paths go exactly where you say.)
 5. Stop everything with the red **Stop server** button in the UI (or Ctrl+C in the terminal).
 
 ## Updating
@@ -71,8 +72,8 @@ the new exe downloads with progress, is verified against the release
 the session; **Skip this version** silences that exact version forever. Manual
 check anytime: web UI → Settings → **Check now**, or `BLINK.exe --update`
 (`--update-apply` installs from the terminal). Your own signatures
-(`signatures.user.json`), reports and history live in
-`Documents\Blink-Data\` and are never touched by an update. The automatic startup check always runs — it is
+(`signatures.user.json`), reports and history live in the `Blink-Data\`
+folder next to the exe and are never touched by an update. The automatic startup check always runs — it is
 never disabled by default (cached + ETag-revalidated, so it costs one cheap
 request at most) — and `--update` works from the terminal anytime.
 
@@ -80,8 +81,8 @@ request at most) — and `--update` works from the terminal anytime.
 the signature database ships as its own release asset (`signatures.json`).
 Press **Update signatures** on the Signatures page (or run
 `BLINK.exe --update-signatures`): the new DB downloads, is verified against
-`SHA256SUMS.txt`, validated, and saved in `Documents\Blink-Data\` as
-`signatures.feed.json` — it then replaces the embedded baseline (a stale feed
+`SHA256SUMS.txt`, validated, and saved in the `Blink-Data\` folder next to
+the exe as `signatures.feed.json` — it then replaces the embedded baseline (a stale feed
 never downgrades a newer exe, and your own `signatures.user.json` always
 merges on top). Launching Blink when it is already running simply opens the
 running instance instead of erroring.

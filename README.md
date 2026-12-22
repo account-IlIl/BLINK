@@ -60,6 +60,7 @@ _Demo machine shown._
    DB, YARA rules, reports, history, crash/update logs) lives in a
    `Blink-Data\` folder right next to `BLINK.exe` — wherever you dropped it
    (Desktop, Downloads…), that one folder holds all of Blink's files.
+   Reports stay on the computer running BLINK; nothing is uploaded.
    (Exports you save via the CLI `--json/--html` paths go exactly where you say.)
 5. Stop everything with the red **Stop server** button in the UI (or Ctrl+C in the terminal).
 
